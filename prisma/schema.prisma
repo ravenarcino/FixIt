@@ -1,0 +1,130 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Users {
+  id            Int    @id @default(autoincrement())
+  user_id       String @unique
+  name          String
+  department    String
+  role          String
+  status        userStatus @default(UNREGISTERED)
+  email         String @unique
+  password      String
+  systemRole    userSystemRole @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  deletedBy     String?
+
+  tickets    Tickets[] @relation("UserTickets")
+  assignedTickets Tickets[] @relation("AssignedTickets")
+  comments       Comments[]
+  feedbacks      Feedbacks[]
+  messages Messages[]
+}
+
+enum userSystemRole {
+  USER
+  IT_STAFF
+  IT_ADMIN
+}
+
+enum userStatus {
+  REGISTERED
+  UNREGISTERED
+}
+
+model Tickets {
+  id            Int    @id @default(autoincrement())
+  ticket_id     String @unique
+  userId        String
+  status        ticketStatus @default(OPEN)
+  ticket_type   String
+  content       String?
+  assignee      String?
+  date_appointment DateTime
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  resolveAt     DateTime?
+  first_response_time String?
+  close_response_time String?
+  deletedByUserAt DateTime?
+  deletedByStaffAt DateTime?
+  deletedByAdminAt DateTime?
+  user      Users  @relation("UserTickets", fields: [userId], references: [user_id])
+  it_staff  Users? @relation("AssignedTickets", fields: [assignee], references: [user_id])
+  feedbacks Feedbacks[]
+  messages Messages[]
+}
+
+enum ticketStatus {
+  UNRESOLVE
+  OPEN
+  ON_PROCESS
+  CLOSED
+  WAITING
+}
+
+//for it staff
+model Comments {
+  id         Int    @id @default(autoincrement())
+  comment_id String @unique
+  staffId    String
+  title      String
+  comment    String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  it_staff  Users @relation(fields: [staffId], references: [user_id])
+}
+
+//for messaging
+model Messages {
+  id         Int    @id @default(autoincrement())
+  messageId String @unique
+  userId    String
+  ticketId  String
+  message    String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  user      Users  @relation(fields: [userId], references: [user_id])
+  ticket Tickets @relation(fields: [ticketId], references: [ticket_id])
+}
+
+//for employees
+model Feedbacks {
+  id         Int    @id @default(autoincrement())
+  feedbackId  String @unique
+  userId    String
+  ticketId   String
+  rate      Float
+  feedback    String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+  user      Users  @relation(fields: [userId], references: [user_id])
+  ticket Tickets @relation(fields: [ticketId], references: [ticket_id])
+}
+
+//Timeout Limit
+model Limit {
+  id  Int    @id @default(autoincrement())
+  limit_id  String @unique
+  FRT_Peak_Allowance String?
+  CRT_Peak_Allowance String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}

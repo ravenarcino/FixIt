@@ -1,0 +1,77 @@
+import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
+import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+
+export async function DELETE(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  // const session = await auth();
+//   if (!session || session.user?.systemRole !== "IT_ADMIN") {
+//     return Response.json({ error: "Unauthorized" }, { status: 403 });
+//   }
+  const { id } = await params;
+  const body = await req.json();
+
+  try {
+    // Soft delete the tenant
+    const deletedUser = await prisma.users.update({
+      where: { user_id: id },
+      data: {
+        // deletedBy: session.user?.user_id,
+        deletedBy: body.deletedBy, //for now
+        deletedAt: new Date(),
+      },
+    });
+
+    return NextResponse.json({ success: true, deletedUser });
+  } catch (error) {
+    console.error("SOFT DELETE ERROR:", error);
+
+    return NextResponse.json(
+      { success: false, message: "Failed to delete user" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+//   const session = await auth();
+//   if (!session || session.user?.systemRole !== "IT_ADMIN") {
+//     return Response.json({ error: "Unauthorized" }, { status: 403 });
+//   }
+  const { id } = await params;
+
+  try {
+    const body = await req.json();
+
+    // Update staff basic info
+    const updated = await prisma.users.update({
+      where: { user_id: id },
+      data: {
+        name: body.name,
+        email: body.email,
+        department: body.department,
+        role: body.role,
+        systemRole: body.systemRole,
+        status: body.status,
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      updated,
+    });
+  } catch (error) {
+    console.error("UPDATE ERROR:", error);
+
+    return NextResponse.json(
+      { success: false, message: "Update failed" },
+      { status: 500 },
+    );
+  }
+}
