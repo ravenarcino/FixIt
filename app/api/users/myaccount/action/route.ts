@@ -27,10 +27,7 @@ export async function DELETE(req: Request) {
   }
 }
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> },
-) {
+export async function PATCH(req: Request) {
 //   const session = await auth();
 //   if (!session || session.user?.systemRole !== "IT_ADMIN") {
 //     return Response.json({ error: "Unauthorized" }, { status: 403 });

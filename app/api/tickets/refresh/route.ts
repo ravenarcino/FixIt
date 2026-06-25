@@ -1,13 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 
-export async function PATCH(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> },
-) {
+export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !session.user?.userId) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
@@ -39,6 +36,7 @@ export async function PATCH(
           //less than or equal to (<=)
           lte: end,
         }, 
+        resolveAt: null,
       },
       data: {
         status: "OPEN",
@@ -49,8 +47,8 @@ export async function PATCH(
     const unresolvedTickets = await prisma.tickets.updateMany({
       where: {
         resolveAt: null,
-        first_response_time: null,
-        close_response_time: null,
+        // first_response_time: null,
+        // close_response_time: null,
         date_appointment: {
           //less than (<)
           lt: today,
@@ -65,9 +63,10 @@ export async function PATCH(
     const waitingTickets = await prisma.tickets.updateMany({
       where: {
         date_appointment: {
-          //greater than (<)
+          //greater than (>)
           gte: tomorrow,
         }, 
+        resolveAt: null,
       },
       data: {
         status: "WAITING",

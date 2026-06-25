@@ -109,11 +109,11 @@ export function LoginForm({
                     Password
                   </FieldLabel>
                   <a
-                    href="#"
-                    className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
-                  >
-                    Forgot password?
-                  </a>
+                href="/auth/forgot-password"
+                className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              >
+                Forgot password?
+              </a>
                 </div>
                 <Input
                   id="password"

@@ -683,7 +683,7 @@ export default function Dashboard() {
       <AlertDialog open={openPopup} onOpenChange={setOpenPopup}>
         <AlertDialogContent className="max-w-lg rounded-2xl border border-slate-200 shadow-xl p-0 overflow-hidden gap-0">
           <AlertDialogHeader className="px-6 py-5 border-b border-slate-100">
-            <div className="flex items-start justify-between gap-3">
+            <div className="w-full flex items-start justify-between gap-3">
               <div className="flex-1 min-w-0">
                 <p className="text-[10px] font-mono text-slate-400 mb-1 tracking-wide">{selectedTicket?.ticket_id}</p>
                 <AlertDialogTitle className="text-base font-semibold text-slate-900 leading-snug">
@@ -849,6 +849,7 @@ export default function Dashboard() {
                       <Button
                         className="h-9 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg"
                         onClick={handleSendMessage}
+                        disabled={selectedTicket?.status === "CLOSED" || selectedTicket?.status === "UNRESOLVE"}
                       >
                         Send <Send className="w-3.5 h-3.5 ml-1.5" />
                       </Button>

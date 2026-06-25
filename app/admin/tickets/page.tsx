@@ -1027,7 +1027,7 @@ export default function TicketPage() {
         </Pagination>
       </div>
 
-        <Sheet open={openEditForm} onOpenChange={(open) => {
+      <Sheet open={openEditForm} onOpenChange={(open) => {
           setOpenEditForm(open);
           if (!open && selectedTicket) {
             const updated = { ...seenTickets, [selectedTicket.ticket_id]: new Date().toISOString() };
@@ -1035,306 +1035,308 @@ export default function TicketPage() {
             localStorage.setItem("seenTickets", JSON.stringify(updated));
           }
         }}>
-        <SheetContent side="bottom" className="flex flex-col overflow-y-scroll">
-          <div className="flex flex-col">
-            <SheetHeader className="bg-green-800">
-              <SheetTitle className="text-white font-bold">
-                Ticket Detail
-              </SheetTitle>
-              <SheetDescription className="text-white">
-                Manage ticket details below.
-              </SheetDescription>
-            </SheetHeader>
-          </div>
-          <div className="flex flex-col lg:flex-row gap-4 lg:px-4">
-            <div className="flex flex-col px-4 lg:px-0 flex-1">
-              <div className="flex flex-col h-full gap-2">
-                <label className="h-10 bg-green-800 text-white flex items-center text-lg font-bold px-4">Content</label>
-                <div className="h-80 min-h-0 bg-stone-200 overflow-y-scroll p-4">
-                  {isLoadingMessages ? (
-                    <div className="flex items-center justify-center gap-2 py-10 text-muted-foreground">
-                      <Spinner />
-                      <span>Loading messages</span>
-                    </div>
-                  ) : (
-                    <div className="flex flex-col gap-3">
-                      {/* Original ticket content */}
-                      <div className="flex flex-col gap-2 bg-white rounded-lg p-3 shadow-sm">
-                        <div className="flex flex-row items-center gap-2">
-                          <Avatar
-                            name={editForm.name.charAt(0).toUpperCase()}
-                            round
-                            size="28"
-                          />
-                          <div className="flex flex-col gap-0">
-                            <p className="text-sm font-bold">{editForm.name}</p>
-                            <p className="text-xs font-medium text-gray-500">{editForm.email}</p>
-                          </div>
-                          <span className="ml-auto text-xs text-gray-400">
-                            {new Date(editForm.createdAt).toLocaleString()}
-                          </span>
-                        </div>
-                        <p className="text-sm text-gray-700 px-9 leading-relaxed whitespace-pre-wrap">
-                          {editForm.content}
-                        </p>
-                      </div>
-
-                      {/* Divider */}
-                      {/* <div className="flex items-center gap-2">
-                        <div className="flex-1 h-px bg-stone-300" />
-                        <span className="text-xs text-stone-400">Replies</span>
-                        <div className="flex-1 h-px bg-stone-300" />
-                      </div> */}
-
-                      {/* Messages */}
-                      {messages?.data?.length === 0 || !messages?.data ? (
-                        <p className="text-center text-sm text-muted-foreground py-4">No messages yet</p>
-                      ) : (
-                        messages.data.map((msg: Messages, index: number) => (
-                          <div key={msg.id}>
-                            {/* Reply divider before each message */}
-                            <div className="flex items-center gap-2">
-                              <div className="flex-1 h-px bg-stone-300" />
-                              <span className="text-xs text-stone-400">Reply</span>
-                              <div className="flex-1 h-px bg-stone-300" />
-                            </div>
-
-                            {/* Message bubble */}
-                            <div className="flex flex-col gap-2 bg-white rounded-lg p-3 shadow-sm">
-                              <div className="flex flex-row items-center gap-2">
-                                <Avatar
-                                  name={msg.user?.name?.charAt(0).toUpperCase()}
-                                  round
-                                  size="28"
-                                />
-                                <div className="flex flex-col">
-                                  <p className="text-sm font-bold">{msg.user?.name ?? "Unknown"}</p>
-                                  <p className="text-xs text-gray-500">{msg.user?.email}</p>
-                                </div>
-                                <span className="ml-auto text-xs text-gray-400">
-                                  {new Date(msg.createdAt).toLocaleString()}
-                                </span>
-                              </div>
-                              <p className="text-sm text-gray-700 px-9 leading-relaxed whitespace-pre-wrap">
-                                {msg.message}
-                              </p>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  )}
-                </div>
-                <div className="h-10 flex flex-row gap-1">
-                  <Input
-                    value={message.message}
-                    onChange={(e) => setMessage({ ...message, message: e.target.value })}
-                    className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 h-10"
-                    placeholder="Add a comment..."
-                  />
-                  <Select
-                    value={message.message}
-                    onValueChange={(value) => setMessage({ ...message, message: value })}
-                  >
-                    <SelectTrigger className="w-40 !h-10 rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
-                      <SelectValue placeholder="Select Response" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {commentData?.data?.map((item: Comment) => (
-                        <SelectItem key={item.comment_id} value={item.comment}>
-                          {item.title}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Button
-                    className="w-30 h-10 bg-green-800 rounded-sm py-5 text-white font-medium"
-                    onClick={() => {
-                      handleSendMessage();
-                    }}
-                    disabled={selectedTicket?.status === "CLOSED" || selectedTicket?.status === "UNRESOLVE"}
-                  >
-                    <Send />
-                    Send
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            <div className="h-[50vh] lg:h-[60vh] flex flex-col gap-2 px-4 w-full lg:w-100">
+        <SheetContent side="bottom" className="flex flex-col">
+          {/* <div className="overflow-y-scroll"> */}
+            <div className="flex flex-col">
               <SheetHeader className="bg-green-800">
                 <SheetTitle className="text-white font-bold">
                   Ticket Detail
                 </SheetTitle>
-                <SheetDescription className="text-xs font-normal tracking-wide text-white">
-                  {selectedTicket?.ticket_id}.
+                <SheetDescription className="text-white">
+                  Manage ticket details below.
                 </SheetDescription>
               </SheetHeader>
-  
-              <div className="flex flex-col gap-3 h-[50vh] overflow-y-scroll">
-                <div className="flex flex-col">
-                  <label>Name</label>
-                  <Input
-                    value={editForm.name}
-                    className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-                    readOnly
-                  />
-                </div>
-            
-
-                <div className="flex flex-col">
-                  <label>Email</label>
-                  <Input
-                    value={editForm.email}
-                    className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-                    readOnly
-                  />
-                </div>
-
-                <div className="flex flex-col">
-                  <label>Department</label>
-                  <Input
-                    value={editForm.department}
-                    className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-                    readOnly
-                  />
-                </div>
-
-                <div className="flex flex-col">
-                  <label>Ticket Type</label>
-                  <Input
-                    value={editForm.ticket_type}
-                    className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
-                    readOnly
-                  />
-                </div>
-
-                <div className="flex flex-col">
-                  <label>Date Appointment</label>
-                  <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          data-empty={!dateAppointment}
-                          className="w-full !rounded-sm justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
-                        >
-                          {dateAppointment ? format(dateAppointment, "PPP") : <span>Pick a date</span>}
-                          <ChevronDownIcon />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={dateAppointment}
-                          onSelect={(d) => {
-                            setEditForm((prev) => ({
-                              ...prev,
-                              date_appointment: d ? toLocalISOString(d) : prev.date_appointment,
-                            }));
-                          }}
-                        />
-                      </PopoverContent>
-                    </Popover>
-                </div>
-
-                <div className="flex flex-col">
-                  <label>Assignee</label>
-                  <Select
-                    value={editForm.assignee}
-                    onValueChange={(value) => 
-                      setEditForm((prev) => ({ ...prev, assignee: value }))
-                    }
-                  >
-                    <SelectTrigger className="w-full rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
-                      <SelectValue placeholder="Select assignee" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {isLoadingEmployee ? (
-                        <div className="flex items-center justify-center gap-2 py-2 text-muted-foreground">
-                          <Spinner />
-                          <span className="text-sm">Loading...</span>
+            </div>
+            <div className="flex flex-col lg:flex-row gap-4 lg:px-4 overflow-y-auto lg:overflow-y-hidden h-80">
+              <div className="flex flex-col px-4 lg:px-0 flex-1">
+                <div className="flex flex-col h-full gap-2">
+                  <label className="h-10 bg-green-800 text-white flex items-center text-lg font-bold px-4">Content</label>
+                  <div className="h-80 min-h-0 bg-stone-200 overflow-y-scroll p-4">
+                    {isLoadingMessages ? (
+                      <div className="flex items-center justify-center gap-2 py-10 text-muted-foreground">
+                        <Spinner />
+                        <span>Loading messages</span>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-3">
+                        {/* Original ticket content */}
+                        <div className="flex flex-col gap-2 bg-white rounded-lg p-3 shadow-sm">
+                          <div className="flex flex-row items-center gap-2">
+                            <Avatar
+                              name={editForm.name.charAt(0).toUpperCase()}
+                              round
+                              size="28"
+                            />
+                            <div className="flex flex-col gap-0">
+                              <p className="text-sm font-bold">{editForm.name}</p>
+                              <p className="text-xs font-medium text-gray-500">{editForm.email}</p>
+                            </div>
+                            <span className="ml-auto text-xs text-gray-400">
+                              {new Date(editForm.createdAt).toLocaleString()}
+                            </span>
+                          </div>
+                          <p className="text-sm text-gray-700 px-9 leading-relaxed whitespace-pre-wrap">
+                            {editForm.content}
+                          </p>
                         </div>
-                      ) : (
-                        employeeData?.data?.map((staff: any) => (
-                          <SelectItem key={staff.user_id} value={staff.user_id}>
-                            {staff.name} - {staff.role}
+
+                        {/* Divider */}
+                        {/* <div className="flex items-center gap-2">
+                          <div className="flex-1 h-px bg-stone-300" />
+                          <span className="text-xs text-stone-400">Replies</span>
+                          <div className="flex-1 h-px bg-stone-300" />
+                        </div> */}
+
+                        {/* Messages */}
+                        {messages?.data?.length === 0 || !messages?.data ? (
+                          <p className="text-center text-sm text-muted-foreground py-4">No messages yet</p>
+                        ) : (
+                          messages.data.map((msg: Messages, index: number) => (
+                            <div key={msg.id}>
+                              {/* Reply divider before each message */}
+                              <div className="flex items-center gap-2">
+                                <div className="flex-1 h-px bg-stone-300" />
+                                <span className="text-xs text-stone-400">Reply</span>
+                                <div className="flex-1 h-px bg-stone-300" />
+                              </div>
+
+                              {/* Message bubble */}
+                              <div className="flex flex-col gap-2 bg-white rounded-lg p-3 shadow-sm">
+                                <div className="flex flex-row items-center gap-2">
+                                  <Avatar
+                                    name={msg.user?.name?.charAt(0).toUpperCase()}
+                                    round
+                                    size="28"
+                                  />
+                                  <div className="flex flex-col">
+                                    <p className="text-sm font-bold">{msg.user?.name ?? "Unknown"}</p>
+                                    <p className="text-xs text-gray-500">{msg.user?.email}</p>
+                                  </div>
+                                  <span className="ml-auto text-xs text-gray-400">
+                                    {new Date(msg.createdAt).toLocaleString()}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-gray-700 px-9 leading-relaxed whitespace-pre-wrap">
+                                  {msg.message}
+                                </p>
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  <div className="h-10 flex flex-row gap-1">
+                    <Input
+                      value={message.message}
+                      onChange={(e) => setMessage({ ...message, message: e.target.value })}
+                      className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0 h-10"
+                      placeholder="Add a comment..."
+                    />
+                    <Select
+                      value={message.message}
+                      onValueChange={(value) => setMessage({ ...message, message: value })}
+                    >
+                      <SelectTrigger className="w-40 !h-10 rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
+                        <SelectValue placeholder="Select Response" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {commentData?.data?.map((item: Comment) => (
+                          <SelectItem key={item.comment_id} value={item.comment}>
+                            {item.title}
                           </SelectItem>
-                        ))
-                      )}
-                    </SelectContent>
-                  </Select>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Button
+                      className="w-30 h-10 bg-green-800 rounded-sm py-5 text-white font-medium"
+                      onClick={() => {
+                        handleSendMessage();
+                      }}
+                      disabled={selectedTicket?.status === "CLOSED" || selectedTicket?.status === "UNRESOLVE"}
+                    >
+                      <Send />
+                      Send
+                    </Button>
+                  </div>
                 </div>
+              </div>
 
-                <div className="flex flex-col">
-                  <label>Status</label>
-                  <Select
-                    value={editForm.status}
-                    onValueChange={(value) => 
-                      setEditForm((prev) => ({ ...prev, status: value }))
-                    }
-                  >
-                    <SelectTrigger className="w-full rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
-                      <SelectValue placeholder="Select status" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="OPEN">Open</SelectItem>
-                      <SelectItem value="ON_PROCESS">On Process</SelectItem>
-                      <SelectItem value="CLOSED">Closed</SelectItem>
-                      <SelectItem value="WAITING">Waiting</SelectItem>
-                      <SelectItem value="UNRESOLVE">Unresolved</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="h-[50vh] lg:h-[50vh] flex flex-col gap-2 px-4 w-full lg:w-100">
+                <SheetHeader className="bg-green-800">
+                  <SheetTitle className="text-white font-bold">
+                    Ticket Detail
+                  </SheetTitle>
+                  <SheetDescription className="text-xs font-normal tracking-wide text-white">
+                    {selectedTicket?.ticket_id}.
+                  </SheetDescription>
+                </SheetHeader>
+    
+                <div className="flex flex-col gap-3 h-[50vh] overflow-y-scroll">
+                  <div className="flex flex-col">
+                    <label>Name</label>
+                    <Input
+                      value={editForm.name}
+                      className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                      readOnly
+                    />
+                  </div>
+              
 
-                <div className="flex flex-col">
-                  <label>Resolve At</label>
-                  <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          data-empty={!dateResolve}
-                          className="w-full !rounded-sm justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
-                        >
-                          {dateResolve ? format(dateResolve, "PPP") : <span>Set Resolve Date</span>}
-                          <ChevronDownIcon />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={dateResolve}
-                          onSelect={(d) => {
-                            setEditForm((prev) => ({
-                              ...prev,
-                              resolveAt: d ? toLocalISOString(d) : prev.resolveAt,
-                            }));
-                          }}
-                        />
-                      </PopoverContent>
-                    </Popover>
+                  <div className="flex flex-col">
+                    <label>Email</label>
+                    <Input
+                      value={editForm.email}
+                      className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                      readOnly
+                    />
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Department</label>
+                    <Input
+                      value={editForm.department}
+                      className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                      readOnly
+                    />
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Ticket Type</label>
+                    <Input
+                      value={editForm.ticket_type}
+                      className="rounded-sm focus-visible:ring-0 focus-visible:ring-offset-0"
+                      readOnly
+                    />
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Date Appointment</label>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            data-empty={!dateAppointment}
+                            className="w-full !rounded-sm justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                          >
+                            {dateAppointment ? format(dateAppointment, "PPP") : <span>Pick a date</span>}
+                            <ChevronDownIcon />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={dateAppointment}
+                            onSelect={(d) => {
+                              setEditForm((prev) => ({
+                                ...prev,
+                                date_appointment: d ? toLocalISOString(d) : prev.date_appointment,
+                              }));
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Assignee</label>
+                    <Select
+                      value={editForm.assignee}
+                      onValueChange={(value) => 
+                        setEditForm((prev) => ({ ...prev, assignee: value }))
+                      }
+                    >
+                      <SelectTrigger className="w-full rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
+                        <SelectValue placeholder="Select assignee" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {isLoadingEmployee ? (
+                          <div className="flex items-center justify-center gap-2 py-2 text-muted-foreground">
+                            <Spinner />
+                            <span className="text-sm">Loading...</span>
+                          </div>
+                        ) : (
+                          employeeData?.data?.map((staff: any) => (
+                            <SelectItem key={staff.user_id} value={staff.user_id}>
+                              {staff.name} - {staff.role}
+                            </SelectItem>
+                          ))
+                        )}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Status</label>
+                    <Select
+                      value={editForm.status}
+                      onValueChange={(value) => 
+                        setEditForm((prev) => ({ ...prev, status: value }))
+                      }
+                    >
+                      <SelectTrigger className="w-full rounded-sm focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0">
+                        <SelectValue placeholder="Select status" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="OPEN">Open</SelectItem>
+                        <SelectItem value="ON_PROCESS">On Process</SelectItem>
+                        <SelectItem value="CLOSED">Closed</SelectItem>
+                        <SelectItem value="WAITING">Waiting</SelectItem>
+                        <SelectItem value="UNRESOLVE">Unresolved</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex flex-col">
+                    <label>Resolve At</label>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            data-empty={!dateResolve}
+                            className="w-full !rounded-sm justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+                          >
+                            {dateResolve ? format(dateResolve, "PPP") : <span>Set Resolve Date</span>}
+                            <ChevronDownIcon />
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={dateResolve}
+                            onSelect={(d) => {
+                              setEditForm((prev) => ({
+                                ...prev,
+                                resolveAt: d ? toLocalISOString(d) : prev.resolveAt,
+                              }));
+                            }}
+                          />
+                        </PopoverContent>
+                      </Popover>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <SheetFooter>
-            <Button
-              onClick={handleUpdateTicket}
-              className="w-full bg-green-800 rounded-sm py-5 text-white font-medium"
-              disabled={selectedTicket?.status === "CLOSED" || selectedTicket?.status === "UNRESOLVE"}
-            >
-              Update Ticket
-            </Button>
-
-            <SheetClose asChild>
+            <SheetFooter>
               <Button
-                variant="outline"
-                className="w-full rounded-sm py-5 font-medium"
+                onClick={handleUpdateTicket}
+                className="w-full bg-green-800 rounded-sm py-5 text-white font-medium"
+                disabled={selectedTicket?.status === "CLOSED" || selectedTicket?.status === "UNRESOLVE"}
               >
-                Cancel
+                Update Ticket
               </Button>
-            </SheetClose>
-          </SheetFooter>
+
+              <SheetClose asChild>
+                <Button
+                  variant="outline"
+                  className="w-full rounded-sm py-5 font-medium"
+                >
+                  Cancel
+                </Button>
+              </SheetClose>
+            </SheetFooter>
+          {/* </div> */}
         </SheetContent>
       </Sheet>
 
