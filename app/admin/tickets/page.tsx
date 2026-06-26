@@ -490,11 +490,17 @@ export default function TicketPage() {
     if (!selectedTicket) return;
     let firstResponseTime;
     let closeResponseTime;
-    const dateNow = new Date();
+    // const dateNow = new Date();
     const ticketCreated = new Date(selectedTicket.createdAt);
 
-    if (new Date(selectedTicket.date_appointment) < dateNow){
-      toast.error("Can't update pass date and unresolve tickets.");
+    const appointmentDate = new Date(selectedTicket.date_appointment);
+    appointmentDate.setHours(0, 0, 0, 0);
+
+    const dateNow = new Date();
+    dateNow.setHours(0, 0, 0, 0);
+
+    if (appointmentDate < dateNow) {
+      toast.error("Can't update past date and unresolved tickets.");
       return;
     }
  

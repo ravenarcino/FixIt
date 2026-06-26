@@ -83,6 +83,8 @@ export async function PATCH(
     const updated = await prisma.tickets.update({
       where: { ticket_id: id },
       data: {
+        ticket_type: body.ticket_type,
+        content: body.content,
         date_appointment: body.date_appointment,
         assignee: body.assignee,
         first_response_time: String(body.firstResponseTime),

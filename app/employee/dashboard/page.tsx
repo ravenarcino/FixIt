@@ -399,18 +399,18 @@ export default function Dashboard() {
     <div className="w-full min-h-screen bg-slate-50 p-5 space-y-4">
 
       {/* ── Hero Analytics Card ──────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 shadow-xl">
+      <div className="w-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 shadow-xl">
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage: "repeating-linear-gradient(0deg,#fff,#fff 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,#fff,#fff 1px,transparent 1px,transparent 40px)"}} />
         {/* Red glow accent */}
         <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-red-600 opacity-10 blur-3xl pointer-events-none" />
 
-        <div className="relative flex items-start justify-between gap-6">
+        <div className="relative flex flex-col lg:flex-row items-start justify-between gap-6">
           {/* Left — KPIs */}
           <div className="flex gap-8">
             <div>
               <p className="text-xs font-medium text-slate-400 mb-1 tracking-wide uppercase">Total Tickets</p>
-              <p className="text-5xl font-bold text-white leading-none tabular-nums">{totalTickets}</p>
+              <p className="text-2xl lg:text-5xl font-bold text-white leading-none tabular-nums">{totalTickets}</p>
               <p className="text-xs text-slate-500 mt-2">
                 {selectedFilter === "all" ? "All time" : selectedFilter}
                 {selectedMonth !== "all" && ` · ${months.find(m => m.toLowerCase() === selectedMonth)}`}
@@ -419,7 +419,7 @@ export default function Dashboard() {
             <div className="w-px bg-slate-700" />
             <div>
               <p className="text-xs font-medium text-slate-400 mb-1 tracking-wide uppercase">Resolution Rate</p>
-              <p className="text-5xl font-bold text-white leading-none tabular-nums">
+              <p className="text-2xl lg:text-5xl font-bold text-white leading-none tabular-nums">
                 {resolvedPercentage}<span className="text-2xl text-slate-400 font-medium">%</span>
               </p>
               <p className="text-xs text-slate-500 mt-2">{resolvedTickets} of {totalTickets} resolved</p>
@@ -427,7 +427,7 @@ export default function Dashboard() {
           </div>
 
           {/* Right — filters + CTA */}
-          <div className="flex flex-col items-end gap-3">
+          <div className="w-full flex flex-col lg:items-end gap-3">
             <div className="flex flex-col lg:flex-row gap-2">
               <Select value={String(selectedFilter)} onValueChange={(value) => setSelectedFilter(value as any)}>
                 <SelectTrigger className="h-8 w-full lg:w-28 rounded-lg bg-slate-700/60 border-slate-600 text-slate-200 text-xs focus:ring-0 focus:ring-offset-0 hover:bg-slate-700">
@@ -473,7 +473,7 @@ export default function Dashboard() {
       </div>
 
       {/* ── Segmented Tabs ───────────────────────────────────────────────────────── */}
-      <div className="bg-white border border-slate-200 rounded-xl p-1 flex gap-1 shadow-sm">
+      <div className="bg-white border border-slate-200 rounded-xl p-1 flex gap-1 shadow-sm overflow-x-auto">
         {tabs.map((tab) => {
           const cfg = statusConfig[tab];
           const active = activeTab === tab;
@@ -595,12 +595,12 @@ export default function Dashboard() {
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-slate-400">
                       <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
-                      <span>
-                        {ticket.resolveAt
-                          ? format(new Date(ticket.resolveAt), "MMM d, yyyy · h:mm a")
-                          : new Date(ticket.date_appointment) < new Date() && ticket.status !== "CLOSED"
-                            ? <span className="text-red-500 font-medium">Unresolved</span>
-                            : "Not yet resolved"}
+                      <span>                         
+                        {ticket.status === "ON_PROCESS" || ticket.status === "WAITING" || ticket.status === "OPEN"
+                          ? <span className="font-medium">Not yet resolved</span>
+                          : ticket.status === "CLOSED"
+                          ? <span className="font-medium">{format(new Date(ticket.resolveAt!), "MMM d, yyyy · h:mm a")}</span>
+                          : <span className="text-red-500 font-medium">Unresolved</span>}
                       </span>
                     </div>
                   </div>
@@ -885,7 +885,7 @@ export default function Dashboard() {
           localStorage.setItem("seenTickets", JSON.stringify(updated));
         }
       }}>
-        <SheetContent side="bottom" className="flex flex-col bg-white border-t border-slate-200 p-0 max-h-[85vh] rounded-t-2xl">
+        <SheetContent side="bottom" className="flex flex-col bg-white border-t border-slate-200 p-0 h-[80vh] rounded-t-2xl overflow-x-auto">
           {/* Header */}
           <SheetHeader className="px-6 py-4 border-b border-slate-100 flex-shrink-0">
             <div className="flex items-center justify-between">

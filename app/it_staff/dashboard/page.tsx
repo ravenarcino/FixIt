@@ -417,7 +417,7 @@ export default function Dashboard() {
         <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage: "repeating-linear-gradient(0deg,#fff,#fff 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,#fff,#fff 1px,transparent 1px,transparent 40px)"}} />
         <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-red-600 opacity-10 blur-3xl pointer-events-none" />
 
-        <div className="relative flex items-start justify-between gap-6">
+        <div className="relative flex flex-col lg:flex-row items-start justify-between gap-6">
           <div className="flex gap-8">
             <div>
               <p className="text-xs font-medium text-slate-400 mb-1 tracking-wide uppercase">Total Tickets</p>
@@ -437,7 +437,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="flex flex-col items-end gap-3">
+          <div className="w-full flex flex-col lg:items-end gap-3">
             <div className="flex flex-col lg:flex-row gap-2">
               <Select value={String(selectedFilter)} onValueChange={(value) => setSelectedFilter(value as any)}>
                 <SelectTrigger className="h-8 w-full lg:w-28 rounded-lg bg-slate-700/60 border-slate-600 text-slate-200 text-xs focus:ring-0 focus:ring-offset-0 hover:bg-slate-700">
@@ -552,7 +552,7 @@ export default function Dashboard() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white border border-slate-200 rounded-xl p-1 flex gap-1 shadow-sm">
+      <div className="bg-white border border-slate-200 rounded-xl p-1 flex gap-1 shadow-sm overflow-x-auto">
         {tabs.map((tab) => {
           const cfg = statusConfig[tab];
           const active = activeTab === tab;
@@ -633,12 +633,12 @@ export default function Dashboard() {
                     </div>
                     <div className="flex items-center gap-1.5 text-xs text-slate-400">
                       <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
-                      <span>
-                        {ticket.resolveAt
-                          ? format(new Date(ticket.resolveAt), "MMM d, yyyy · h:mm a")
-                          : new Date(ticket.date_appointment) < new Date() && ticket.status !== "CLOSED"
-                          ? <span className="text-red-500 font-medium">Unresolved</span>
-                          : "Not yet resolved"}
+                      <span>                         
+                        {ticket.status === "ON_PROCESS" || ticket.status === "WAITING" || ticket.status === "OPEN"
+                          ? <span className="font-medium">Not yet resolved</span>
+                          : ticket.status === "CLOSED"
+                          ? <span className="font-medium">{format(new Date(ticket.resolveAt!), "MMM d, yyyy · h:mm a")}</span>
+                          : <span className="text-red-500 font-medium">Unresolved</span>}
                       </span>
                     </div>
                   </div>
@@ -765,13 +765,13 @@ export default function Dashboard() {
         }
       }}>
         <SheetContent side="bottom" className="flex flex-col overflow-y-scroll h-[80vh]">
-          <div className="flex flex-col h-full">
+          <div className="flex flex-col h-[80vh] gap-4">
             <SheetHeader className="bg-red-600">
               <SheetTitle className="text-white font-bold">Ticket Detail</SheetTitle>
               <SheetDescription className="text-white">Manage ticket details below.</SheetDescription>
             </SheetHeader>
 
-            <div className="flex flex-col lg:flex-row gap-4 lg:px-4 flex-1">
+            <div className="flex flex-col lg:flex-row gap-4 lg:px-4 flex-1 overflow-x-auto">
               <div className="flex flex-col px-4 lg:px-0 flex-1">
                 <div className="flex flex-col h-full gap-2">
                   <label className="h-10 bg-red-600 text-white flex items-center text-lg font-bold px-4">Content</label>
